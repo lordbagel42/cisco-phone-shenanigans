@@ -1,8 +1,11 @@
 # Cisco phone shenanigans: Codex speech build
 
-This private repository currently contains only the build files for the phone
-app's experimental Codex speech provider. Phone configuration, state, recordings,
-credentials and the rest of the local application are not published here.
+This private repository contains the Cisco phone lab, voice bridges, Slack
+huddle relay, and Switchboard application. See the [project guide](../README.md)
+for setup. Credentials, runtime state, recordings, downloaded speech models, and
+local tooling artifacts are not published here.
+
+This guide covers the phone app's experimental Codex speech provider build.
 
 ## Build in GitHub Actions
 

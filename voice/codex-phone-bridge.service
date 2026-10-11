@@ -1,0 +1,17 @@
+[Unit]
+Description=Codex voice bridge for the Cisco desk phone
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/raygen/Projects/cisco-phone-shenanigans
+ExecStart=/home/raygen/Projects/cisco-phone-shenanigans/voice/.venv/bin/python /home/raygen/Projects/cisco-phone-shenanigans/voice/bridge.py
+Environment=PYTHONUNBUFFERED=1
+Environment=PATH=/usr/local/bin:/usr/bin:/bin:/home/raygen/.local/bin
+UMask=0077
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+
+[Install]
+WantedBy=default.target

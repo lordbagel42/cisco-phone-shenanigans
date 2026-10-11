@@ -1,0 +1,13 @@
+# Home Assistant credentials and local call state.
+voice/home-assistant.json
+voice/.home-assistant-*.tmp
+voice/state/
+**/__pycache__/
+**/.venv/
+phone-platform/state/
+**/.pytest_cache/
+
+# Local tooling sessions, caches, and recovery logs.
+**/.clrun/
+**/.ruff_cache/
+recovery/logs/

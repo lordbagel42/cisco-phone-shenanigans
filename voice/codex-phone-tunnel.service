@@ -1,0 +1,15 @@
+[Unit]
+Description=Private control connection to the Proxmox phone bridge
+After=network-online.target
+Wants=network-online.target
+Conflicts=codex-phone-bridge.service
+
+[Service]
+ExecStart=/usr/bin/ssh -F /dev/null -N -T -i %h/.ssh/codex-phone-cluster -o IdentityAgent=none -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=%h/.ssh/codex-phone-cluster-known-hosts -o ExitOnForwardFailure=yes -o StreamLocalBindUnlink=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -L %h/Projects/cisco-phone-shenanigans/voice/state/control.sock:/var/lib/codex-phone/state/control.sock -R /var/lib/codex-phone/workstation-app-server.sock:%h/Projects/cisco-phone-shenanigans/voice/state/workstation-app-server.sock codex-phone@192.168.0.233
+UMask=0077
+Restart=always
+RestartSec=5
+TimeoutStopSec=10
+
+[Install]
+WantedBy=default.target

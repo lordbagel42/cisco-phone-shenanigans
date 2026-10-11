@@ -1,0 +1,17 @@
+[Unit]
+Description=Home Assistant voice control on Cisco extension 555
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/raygen/Projects/cisco-phone-shenanigans
+ExecStart=/home/raygen/Projects/cisco-phone-shenanigans/voice/.venv/bin/python /home/raygen/Projects/cisco-phone-shenanigans/voice/home_assistant_bridge.py
+Environment=PYTHONUNBUFFERED=1
+Environment=HOME_ASSISTANT_CONFIG=/home/raygen/Projects/cisco-phone-shenanigans/voice/home-assistant.json
+UMask=0077
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+
+[Install]
+WantedBy=default.target

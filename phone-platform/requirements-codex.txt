@@ -1,0 +1,4 @@
+# Optional: install alongside requirements.txt for subscription voice only.
+aiortc==1.14.0
+av==16.1.0
+numpy==2.4.4

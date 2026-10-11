@@ -1,0 +1,15 @@
+[Unit]
+Description=Workstation Codex host for persistent phone sessions
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=%h/Projects/cisco-phone-shenanigans
+ExecStart=/usr/bin/python3 %h/Projects/cisco-phone-shenanigans/voice/workstation_server.py
+UMask=0077
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,21 @@
+[Unit]
+Description=ChatGPT account bridge for Home Assistant conversations
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/raygen/Projects/cisco-phone-shenanigans
+ExecStart=/usr/bin/python3 /home/raygen/Projects/cisco-phone-shenanigans/voice/chatgpt_gateway.py
+Environment=PYTHONUNBUFFERED=1
+Environment=CHATGPT_BRIDGE_HOST=192.168.0.105
+Environment=CHATGPT_BRIDGE_PORT=11435
+Environment=CHATGPT_BRIDGE_CLIENTS=192.168.0.200,192.168.0.105,127.0.0.1
+Environment=CHATGPT_BRIDGE_MODEL=gpt-6-astra
+Environment=PATH=/usr/local/bin:/usr/bin:/bin:/home/raygen/.local/bin
+UMask=0077
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=10
+
+[Install]
+WantedBy=default.target
